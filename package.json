@@ -1,0 +1,11 @@
+{
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "format": "prettier --write \"resources/**/*.js\" \"lang/*.json\" \"*.{json,js,md}\"",
+        "format:check": "prettier --check \"resources/**/*.js\" \"lang/*.json\" \"*.{json,js,md}\""
+    },
+    "devDependencies": {
+        "prettier": "^3.9.6"
+    }
+}

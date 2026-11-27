@@ -1,0 +1,9 @@
+# Path-based git attributes
+# https://www.kernel.org/pub/software/scm/git/docs/gitattributes.html
+
+# Keep development files out of the Composer dist archive.
+/.gitattributes      export-ignore
+/.gitignore          export-ignore
+/package.json        export-ignore
+/package-lock.json   export-ignore
+/prettier.config.js  export-ignore

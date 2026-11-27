@@ -1,0 +1,48 @@
+{
+    "name": "concept7/statamic-bard-set-clipboard",
+    "description": "Copy Bard sets from the set menu and paste them with a toolbar button or Cmd/Ctrl+V",
+    "type": "statamic-addon",
+    "keywords": [
+        "Concept7",
+        "statamic",
+        "bard",
+        "clipboard",
+        "copy-paste"
+    ],
+    "homepage": "https://github.com/concept7/statamic-bard-set-clipboard",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Concept7",
+            "role": "Developer"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Concept7\\StatamicBardSetClipboard\\": "src"
+        }
+    },
+    "require": {
+        "php": "^8.2",
+        "statamic/cms": "^6.39"
+    },
+    "config": {
+        "allow-plugins": {
+            "pixelfear/composer-dist-plugin": true
+        }
+    },
+    "extra": {
+        "statamic": {
+            "name": "Bard Set Clipboard",
+            "slug": "bard-set-clipboard",
+            "description": "Copy Bard sets from the set menu and paste them with a toolbar button or Cmd/Ctrl+V"
+        },
+        "laravel": {
+            "providers": [
+                "Concept7\\StatamicBardSetClipboard\\ServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

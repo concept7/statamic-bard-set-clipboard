@@ -1,0 +1,54 @@
+# Bard Set Clipboard
+
+Copy and paste Bard sets in the Statamic control panel, also between entries.
+
+- **Copy Set** in the "⋯" menu of every Bard set.
+- **Paste Set** button (clipboard icon) in the toolbar of every Bard field that has sets. It pastes at the cursor.
+- **Cmd/Ctrl+V** pastes a copied set as well, also when it was copied with Statamic's own Cmd/Ctrl+C.
+- A pasted set keeps its images and other previews, also in another entry. Without this addon, Statamic pastes such a set with empty previews, although the values are still there.
+- Pasting a set into a Bard field that does not have that set shows a message instead of failing silently.
+- Dutch translations included.
+
+## Requirements
+
+Statamic 6.39 or newer. Older versions HTML-escape the values of a pasted set (`<b>` becomes `&lt;b&gt;`).
+
+## Installation
+
+```bash
+composer require concept7/statamic-bard-set-clipboard
+```
+
+The control panel script is published to `public/vendor/statamic-bard-set-clipboard` on install. Nothing to configure.
+
+## How it works
+
+- **Copy Set** writes the set to the system clipboard in Bard's own `<bard-set>` format, and keeps a copy with the set's meta in `localStorage`.
+- **Paste Set** pastes that copy through ProseMirror's `pasteHTML()`, so it runs the same code as a keyboard paste.
+- A small ProseMirror plugin runs before Statamic's paste handler. It adds the copied set's meta to the target field, waits one tick for it to land, and then hands the paste back to Statamic.
+
+## Limitations
+
+- The Paste Set button only pastes sets copied on the same control panel domain (`localStorage`). Cmd/Ctrl+V uses the system clipboard and works across sites.
+- With `toolbar_mode: floating` the toolbar only appears when text is selected, so the button is easier to reach with a fixed toolbar.
+- The "Add Set" menu has no extension point, so Paste is a toolbar button instead of an item in that menu.
+
+## Statamic internals this relies on
+
+Check these after a Statamic upgrade:
+
+- the `bard-fieldtype-set` field action binding;
+- `options.bard` on the `set` Tiptap extension;
+- `meta.existing`, `updateMeta()` and `setConfigs` on the Bard fieldtype;
+- the `<bard-set>` clipboard format and Bard's `setPastedTransformer` paste handler.
+
+## Test path
+
+1. Open an entry with a Bard field that has sets. Open a set's "⋯" menu and choose **Copy Set**.
+2. Click in the same Bard field and press the **Paste Set** button: a copy appears below the cursor.
+3. Open another entry with the same set, click in its Bard field and press Cmd/Ctrl+V. The set appears with its images.
+4. Paste into a Bard field without that set: a "This set is not available in this field" message appears and nothing is pasted.
+
+## License
+
+MIT. See [LICENSE.md](LICENSE.md).
