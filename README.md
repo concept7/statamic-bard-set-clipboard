@@ -9,6 +9,24 @@ Copy and paste Bard sets in the Statamic control panel, also between entries.
 - Pasting a set into a Bard field that does not have that set shows a message instead of failing silently.
 - Dutch translations included.
 
+## Screenshots
+
+**Copy Set** in the "⋯" menu of a Bard set:
+
+![The "⋯" menu of a Bard set with Copy Set at the top](docs/screenshots/copy-set.png)
+
+The **Paste Set** button in the toolbar of another entry:
+
+![The Paste Set button in the Bard toolbar](docs/screenshots/paste-set-button.png)
+
+The pasted set below the cursor, with its images:
+
+![A pasted Awards set in another entry, still showing its three images](docs/screenshots/pasted-set.png)
+
+Pasting into a Bard field that does not have that set:
+
+![The "This set is not available in this field" message](docs/screenshots/set-not-available.png)
+
 ## Requirements
 
 Statamic 6.39 or newer. Older versions HTML-escape the values of a pasted set (`<b>` becomes `&lt;b&gt;`).
