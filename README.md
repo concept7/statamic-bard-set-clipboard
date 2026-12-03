@@ -15,19 +15,19 @@ Copy and paste Bard sets in the Statamic control panel, also between entries.
 
 **Copy Set** in the "⋯" menu of a Bard set:
 
-![The "⋯" menu of a Bard set with Copy Set at the top](https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/docs/screenshots/copy-set.png)
+![The "⋯" menu of a Gallery set with Copy Set at the top](https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/art/screenshots/copy-set.png)
 
 The **Paste Set** button in the toolbar of another entry:
 
-![The Paste Set button in the Bard toolbar](https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/docs/screenshots/paste-set-button.png)
+![The Paste Set button in the Bard toolbar](https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/art/screenshots/paste-set-button.png)
 
 The pasted set below the cursor, with its images:
 
-![A pasted Awards set in another entry, still showing its three images](https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/docs/screenshots/pasted-set.png)
+![A pasted Gallery set in another entry, still showing its three images](https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/art/screenshots/pasted-set.png)
 
-Pasting into a Bard field that does not have that set:
+Pasting into a Bard field that does not have that set shows a message, and nothing is pasted:
 
-![The "This set is not available in this field" message](https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/docs/screenshots/set-not-available.png)
+<img src="https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/art/screenshots/set-not-available.png" alt="The &quot;This set is not available in this field&quot; message" width="359">
 
 ## Requirements
 
