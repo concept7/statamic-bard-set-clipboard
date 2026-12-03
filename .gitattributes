@@ -3,6 +3,7 @@
 
 # Keep development files out of the Composer dist archive.
 /.gitattributes      export-ignore
+/art                 export-ignore
 /docs                export-ignore
 /.gitignore          export-ignore
 /package.json        export-ignore

@@ -1,5 +1,7 @@
 # Bard Set Clipboard
 
+![Bard Set Clipboard: copy and paste Bard sets between entries, with their images](https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/art/banner.png)
+
 Copy and paste Bard sets in the Statamic control panel, also between entries.
 
 - **Copy Set** in the "⋯" menu of every Bard set.
@@ -40,6 +42,8 @@ composer require concept7/statamic-bard-set-clipboard
 The control panel script is published to `public/vendor/statamic-bard-set-clipboard` on install. Nothing to configure.
 
 ## How it works
+
+![Copy the set, its previews are kept, paste it in another entry](https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/art/how-it-works.png)
 
 - **Copy Set** writes the set to the system clipboard in Bard's own `<bard-set>` format, and keeps a copy with the set's meta in `localStorage`.
 - **Paste Set** pastes that copy through ProseMirror's `pasteHTML()`, so it runs the same code as a keyboard paste.
