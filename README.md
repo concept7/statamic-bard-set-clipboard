@@ -1,5 +1,7 @@
 # Bard Set Clipboard
 
+![Bard Set Clipboard: copy and paste Bard sets between entries, with their images](https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/art/banner.png)
+
 Copy and paste Bard sets in the Statamic control panel, also between entries.
 
 - **Copy Set** in the "⋯" menu of every Bard set.
@@ -13,19 +15,19 @@ Copy and paste Bard sets in the Statamic control panel, also between entries.
 
 **Copy Set** in the "⋯" menu of a Bard set:
 
-![The "⋯" menu of a Bard set with Copy Set at the top](https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/docs/screenshots/copy-set.png)
+![The "⋯" menu of a Gallery set with Copy Set at the top](https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/art/screenshots/copy-set.png)
 
 The **Paste Set** button in the toolbar of another entry:
 
-![The Paste Set button in the Bard toolbar](https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/docs/screenshots/paste-set-button.png)
+![The Paste Set button in the Bard toolbar](https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/art/screenshots/paste-set-button.png)
 
 The pasted set below the cursor, with its images:
 
-![A pasted Awards set in another entry, still showing its three images](https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/docs/screenshots/pasted-set.png)
+![A pasted Gallery set in another entry, still showing its three images](https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/art/screenshots/pasted-set.png)
 
-Pasting into a Bard field that does not have that set:
+Pasting into a Bard field that does not have that set shows a message, and nothing is pasted:
 
-![The "This set is not available in this field" message](https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/docs/screenshots/set-not-available.png)
+<img src="https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/art/screenshots/set-not-available.png" alt="The &quot;This set is not available in this field&quot; message" width="359">
 
 ## Requirements
 
@@ -40,6 +42,8 @@ composer require concept7/statamic-bard-set-clipboard
 The control panel script is published to `public/vendor/statamic-bard-set-clipboard` on install. Nothing to configure.
 
 ## How it works
+
+![Copy the set, its previews are kept, paste it in another entry](https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/art/how-it-works.png)
 
 - **Copy Set** writes the set to the system clipboard in Bard's own `<bard-set>` format, and keeps a copy with the set's meta in `localStorage`.
 - **Paste Set** pastes that copy through ProseMirror's `pasteHTML()`, so it runs the same code as a keyboard paste.
