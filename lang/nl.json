@@ -2,6 +2,8 @@
     "Copy Set": "Kopieer set",
     "Paste Set": "Plak set",
     "Set copied": "Set gekopieerd",
+    "Set copied, but only the Paste Set button can paste it": "Set gekopieerd, maar alleen de knop Plak set kan hem plakken",
+    "The set could not be copied": "De set kon niet worden gekopieerd",
     "Copy a set first": "Kopieer eerst een set",
     "This set is not available in this field": "Deze set is niet beschikbaar in dit veld"
 }

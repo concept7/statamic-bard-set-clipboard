@@ -13,19 +13,19 @@ Copy and paste Bard sets in the Statamic control panel, also between entries.
 
 **Copy Set** in the "⋯" menu of a Bard set:
 
-![The "⋯" menu of a Bard set with Copy Set at the top](docs/screenshots/copy-set.png)
+![The "⋯" menu of a Bard set with Copy Set at the top](https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/docs/screenshots/copy-set.png)
 
 The **Paste Set** button in the toolbar of another entry:
 
-![The Paste Set button in the Bard toolbar](docs/screenshots/paste-set-button.png)
+![The Paste Set button in the Bard toolbar](https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/docs/screenshots/paste-set-button.png)
 
 The pasted set below the cursor, with its images:
 
-![A pasted Awards set in another entry, still showing its three images](docs/screenshots/pasted-set.png)
+![A pasted Awards set in another entry, still showing its three images](https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/docs/screenshots/pasted-set.png)
 
 Pasting into a Bard field that does not have that set:
 
-![The "This set is not available in this field" message](docs/screenshots/set-not-available.png)
+![The "This set is not available in this field" message](https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/docs/screenshots/set-not-available.png)
 
 ## Requirements
 
@@ -43,11 +43,14 @@ The control panel script is published to `public/vendor/statamic-bard-set-clipbo
 
 - **Copy Set** writes the set to the system clipboard in Bard's own `<bard-set>` format, and keeps a copy with the set's meta in `localStorage`.
 - **Paste Set** pastes that copy through ProseMirror's `pasteHTML()`, so it runs the same code as a keyboard paste.
+- Statamic's own Cmd/Ctrl+C also keeps the meta of the copied sets in `localStorage`. When both copies hold the same set, the newest one is used.
 - A small ProseMirror plugin runs before Statamic's paste handler. It adds the copied set's meta to the target field, waits one tick for it to land, and then hands the paste back to Statamic.
 
 ## Limitations
 
-- The Paste Set button only pastes sets copied on the same control panel domain (`localStorage`). Cmd/Ctrl+V uses the system clipboard and works across sites.
+- The Paste Set button only pastes sets copied on the same control panel domain (`localStorage`).
+- Cmd/Ctrl+V uses the system clipboard, so it also pastes a set copied on another site. That set has no images or other previews there, because its meta stays in the other site's `localStorage`. The assets and entries it refers to must exist on that site.
+- Browsers only let a page write to the system clipboard over HTTPS or on `localhost`. On a control panel served over plain HTTP, Copy Set says so, and only the Paste Set button pastes the set.
 - With `toolbar_mode: floating` the toolbar only appears when text is selected, so the button is easier to reach with a fixed toolbar.
 - The "Add Set" menu has no extension point, so Paste is a toolbar button instead of an item in that menu.
 
@@ -55,7 +58,7 @@ The control panel script is published to `public/vendor/statamic-bard-set-clipbo
 
 Check these after a Statamic upgrade:
 
-- the `bard-fieldtype-set` field action binding;
+- the `bard-fieldtype-set` field action binding, and its `values` being the set node's own `attrs.values` behind a Vue proxy (unwrapped with `window.Vue.toRaw()`);
 - `options.bard` on the `set` Tiptap extension;
 - `meta.existing`, `updateMeta()` and `setConfigs` on the Bard fieldtype;
 - the `<bard-set>` clipboard format and Bard's `setPastedTransformer` paste handler.

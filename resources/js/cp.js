@@ -11,32 +11,44 @@ Statamic.booting(() => {
         }
     };
 
-    const findSetNode = (values) => {
-        const serializedValues = JSON.stringify(values);
+    const write = (key, value) => {
+        try {
+            localStorage.removeItem(key);
+            localStorage.setItem(
+                key,
+                JSON.stringify({ ...value, copiedAt: Date.now() }),
+            );
+            return true;
+        } catch {
+            return false;
+        }
+    };
 
-        for (const element of document.querySelectorAll(".ProseMirror")) {
+    const findSetNode = (values) => {
+        const rawValues = window.Vue?.toRaw(values) ?? values;
+        const serializedValues = JSON.stringify(values);
+        const sets = [];
+
+        document.querySelectorAll(".ProseMirror").forEach((element) => {
             const bard = element.editor?.extensionManager.extensions.find(
                 (extension) => extension.name === "set",
             )?.options.bard;
-            let match = null;
 
             element.editor?.state.doc.forEach((node) => {
-                if (
-                    match === null &&
-                    node.type.name === "set" &&
-                    (node.attrs.values === values ||
-                        JSON.stringify(node.attrs.values) === serializedValues)
-                ) {
-                    match = node;
+                if (bard && node.type.name === "set") {
+                    sets.push({ bard, node });
                 }
             });
+        });
 
-            if (bard && match) {
-                return { bard, node: match };
-            }
-        }
-
-        return null;
+        return (
+            sets.find(({ node }) => node.attrs.values === rawValues) ??
+            sets.find(
+                ({ node }) =>
+                    JSON.stringify(node.attrs.values) === serializedValues,
+            ) ??
+            null
+        );
     };
 
     const rememberCopiedSets = (bard) => (view) => {
@@ -49,7 +61,7 @@ Statamic.booting(() => {
         });
 
         if (Object.keys(meta).length > 0) {
-            localStorage.setItem(copiedSelectionKey, JSON.stringify({ meta }));
+            write(copiedSelectionKey, { meta });
         }
 
         return false;
@@ -76,10 +88,15 @@ Statamic.booting(() => {
             return true;
         }
 
-        const copiedMeta = {
-            ...read(copiedSetKey).meta,
-            ...read(copiedSelectionKey).meta,
-        };
+        const copiedMeta = Object.assign(
+            {},
+            ...[read(copiedSetKey), read(copiedSelectionKey)]
+                .sort(
+                    (first, second) =>
+                        (first.copiedAt ?? 0) - (second.copiedAt ?? 0),
+                )
+                .map((copied) => copied.meta),
+        );
         const missingMeta = Object.fromEntries(
             sets
                 .filter(
@@ -120,24 +137,39 @@ Statamic.booting(() => {
                 values,
             });
 
-            localStorage.setItem(
-                copiedSetKey,
-                JSON.stringify({
-                    html: set.outerHTML,
-                    meta: source ? { [id]: source.bard.meta.existing[id] } : {},
-                }),
-            );
-            Statamic.$toast.success(__("Set copied"));
+            const stored = write(copiedSetKey, {
+                html: set.outerHTML,
+                meta: source ? { [id]: source.bard.meta.existing[id] } : {},
+            });
+            const copiedToClipboard =
+                typeof ClipboardItem === "function" && navigator.clipboard
+                    ? navigator.clipboard
+                          .write([
+                              new ClipboardItem({
+                                  "text/html": new Blob([set.outerHTML], {
+                                      type: "text/html",
+                                  }),
+                              }),
+                          ])
+                          .then(
+                              () => true,
+                              () => false,
+                          )
+                    : Promise.resolve(false);
 
-            navigator.clipboard
-                ?.write([
-                    new ClipboardItem({
-                        "text/html": new Blob([set.outerHTML], {
-                            type: "text/html",
-                        }),
-                    }),
-                ])
-                .catch(() => {});
+            copiedToClipboard.then((copied) => {
+                if (copied) {
+                    Statamic.$toast.success(__("Set copied"));
+                } else if (stored) {
+                    Statamic.$toast.info(
+                        __(
+                            "Set copied, but only the Paste Set button can paste it",
+                        ),
+                    );
+                } else {
+                    Statamic.$toast.error(__("The set could not be copied"));
+                }
+            });
         },
     });
 
@@ -164,7 +196,8 @@ Statamic.booting(() => {
             name: "pasteset",
             text: __("Paste Set"),
             svg: "clipboard",
-            condition: (config) => config.sets?.length > 0,
+            condition: (config) =>
+                config.sets?.some((group) => group.sets?.length > 0) ?? false,
             command: (editor) => {
                 const { html } = read(copiedSetKey);
 
