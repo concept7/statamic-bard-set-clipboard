@@ -13,19 +13,19 @@ Copy and paste Bard sets in the Statamic control panel, also between entries.
 
 **Copy Set** in the "⋯" menu of a Bard set:
 
-![The "⋯" menu of a Bard set with Copy Set at the top](docs/screenshots/copy-set.png)
+![The "⋯" menu of a Bard set with Copy Set at the top](https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/docs/screenshots/copy-set.png)
 
 The **Paste Set** button in the toolbar of another entry:
 
-![The Paste Set button in the Bard toolbar](docs/screenshots/paste-set-button.png)
+![The Paste Set button in the Bard toolbar](https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/docs/screenshots/paste-set-button.png)
 
 The pasted set below the cursor, with its images:
 
-![A pasted Awards set in another entry, still showing its three images](docs/screenshots/pasted-set.png)
+![A pasted Awards set in another entry, still showing its three images](https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/docs/screenshots/pasted-set.png)
 
 Pasting into a Bard field that does not have that set:
 
-![The "This set is not available in this field" message](docs/screenshots/set-not-available.png)
+![The "This set is not available in this field" message](https://raw.githubusercontent.com/concept7/statamic-bard-set-clipboard/main/docs/screenshots/set-not-available.png)
 
 ## Requirements
 
